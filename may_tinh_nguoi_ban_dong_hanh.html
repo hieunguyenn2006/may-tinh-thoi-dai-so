@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tìm hiểu máy tính, các bộ phận quan trọng và vai trò của máy tính trong học tập, công việc và cuộc sống hằng ngày.">
+  <meta name="author" content="Dự án học tập">
+  <title>Máy tính - Người bạn đồng hành trong thời đại số</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #2563eb;
+      --cyan: #38bdf8;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --paper: #f4f8ff;
+      --white: #ffffff;
+      --line: #dbe5f2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+    }
+    a { color: var(--blue); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 700; letter-spacing: .3px; }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    .topbar nav a {
+      color: #eaf4ff;
+      text-decoration: none;
+      font-size: .95rem;
+    }
+    .topbar nav a:hover { color: var(--cyan); }
+    .hero {
+      color: white;
+      padding: 76px 5% 68px;
+      background: linear-gradient(120deg, #10233f 0%, #174b83 60%, #1686b5 100%);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 42px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #bae6fd;
+      font-weight: 700;
+      font-size: .8rem;
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.7rem); line-height: 1.12; margin: 12px 0 18px; }
+    .hero p { color: #e0f2fe; font-size: 1.1rem; max-width: 650px; }
+    .hero-image {
+      width: 100%;
+      max-width: 430px;
+      justify-self: center;
+      filter: drop-shadow(0 18px 25px rgba(0,0,0,.22));
+    }
+    .button {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 12px 20px;
+      background: white;
+      color: #174b83;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .button:hover { background: #dff4ff; }
+    main { max-width: 1120px; margin: auto; padding: 48px 5% 70px; }
+    section { margin-bottom: 48px; scroll-margin-top: 24px; }
+    .section-heading { margin-bottom: 20px; }
+    h2 { color: var(--navy); font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 8px; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .intro {
+      background: white;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(16,35,63,.05);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: white;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 7px 20px rgba(16,35,63,.045);
+    }
+    .card .number {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 12px; background: #e0f2fe; color: #075985;
+      font-weight: 800; margin-bottom: 13px;
+    }
+    h3 { margin: 0 0 9px; color: #16365d; }
+    .parts-list {
+      padding-left: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 32px;
+    }
+    .parts-list li { padding-left: 5px; }
+    .tip {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--blue);
+      background: #eaf3ff;
+      border-radius: 8px;
+    }
+    .resources {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 24px;
+    }
+    .resources li { margin: 9px 0; }
+    .resources a { font-weight: 700; }
+    footer {
+      background: var(--navy);
+      color: #dbeafe;
+      text-align: center;
+      padding: 27px 5%;
+    }
+    footer p { margin: 5px; }
+    @media (max-width: 760px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero { padding-top: 55px; }
+      .hero-image { max-width: 300px; }
+      .cards { grid-template-columns: 1fr; }
+      .parts-list { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">✦ THẾ GIỚI MÁY TÍNH</div>
+      <nav aria-label="Điều hướng chính">
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#cau-tao">Cấu tạo</a>
+        <a href="#vai-tro">Vai trò</a>
+        <a href="#tham-khao">Tham khảo</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">Công nghệ • Học tập • Cuộc sống</div>
+          <h1>Máy tính – Người bạn đồng hành trong thời đại số</h1>
+          <p>Tìm hiểu máy tính là gì, những bộ phận quan trọng và cách thiết bị này hỗ trợ chúng ta học tập, làm việc cũng như kết nối với thế giới.</p>
+          <a class="button" href="#gioi-thieu">Khám phá ngay ↓</a>
+        </div>
+        <svg class="hero-image" viewBox="0 0 520 390" role="img" aria-labelledby="computerTitle computerDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="computerTitle">Hình minh họa một chiếc máy tính để bàn</title>
+          <desc id="computerDesc">Màn hình máy tính hiển thị biểu tượng cửa sổ, cùng bàn phím và chuột trên bàn.</desc>
+          <defs>
+            <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect x="65" y="35" width="390" height="245" rx="19" fill="#dbeafe"/>
+          <rect x="80" y="50" width="360" height="215" rx="10" fill="#0f2747"/>
+          <rect x="96" y="66" width="328" height="183" rx="7" fill="url(#screen)"/>
+          <circle cx="260" cy="158" r="53" fill="#eff6ff" opacity=".95"/>
+          <rect x="226" y="126" width="68" height="52" rx="7" fill="#1d4ed8"/>
+          <rect x="235" y="135" width="50" height="33" rx="3" fill="#bae6fd"/>
+          <path d="M260 178v15m-24 0h48" stroke="#1e3a8a" stroke-width="7" stroke-linecap="round"/>
+          <path d="M260 280v43m-62 0h124" stroke="#dbeafe" stroke-width="13" stroke-linecap="round"/>
+          <path d="M150 335h220l35 20H115z" fill="#94a3b8"/>
+          <path d="M170 341h180l15 8H155z" fill="#e2e8f0"/>
+          <rect x="365" y="300" width="52" height="70" rx="23" fill="#f8fafc"/>
+          <path d="M391 302v23" stroke="#94a3b8" stroke-width="3"/>
+          <g fill="#cbd5e1">
+            <rect x="132" y="303" width="13" height="10" rx="2"/><rect x="150" y="303" width="13" height="10" rx="2"/>
+            <rect x="168" y="303" width="13" height="10" rx="2"/><rect x="186" y="303" width="13" height="10" rx="2"/>
+            <rect x="204" y="303" width="13" height="10" rx="2"/><rect x="222" y="303" width="13" height="10" rx="2"/>
+            <rect x="240" y="303" width="13" height="10" rx="2"/><rect x="258" y="303" width="13" height="10" rx="2"/>
+            <rect x="276" y="303" width="13" height="10" rx="2"/><rect x="294" y="303" width="13" height="10" rx="2"/>
+            <rect x="312" y="303" width="13" height="10" rx="2"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="gioi-thieu">
+      <div class="section-heading">
+        <h2>1. Máy tính là gì?</h2>
+        <p>Thiết bị quan trọng trong cuộc sống hiện đại.</p>
+      </div>
+      <div class="intro">
+        <p>Máy tính là thiết bị điện tử có khả năng tiếp nhận dữ liệu, xử lý thông tin, lưu trữ và đưa ra kết quả theo chương trình được cài đặt. Ngày nay, máy tính xuất hiện ở trường học, văn phòng, bệnh viện, nhà máy và trong nhiều gia đình.</p>
+        <p>Nhờ tốc độ xử lý nhanh và khả năng kết nối Internet, máy tính giúp con người giải quyết nhiều công việc hiệu quả hơn. Máy tính có nhiều loại như máy tính để bàn, máy tính xách tay và máy tính bảng.</p>
+      </div>
+    </section>
+
+    <section id="cau-tao">
+      <div class="section-heading">
+        <h2>2. Các bộ phận quan trọng</h2>
+        <p>Mỗi bộ phận đảm nhận một nhiệm vụ riêng và phối hợp với nhau.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="number">01</div>
+          <h3>Bộ xử lý trung tâm (CPU)</h3>
+          <p>Được xem như “bộ não” của máy tính, CPU thực hiện các phép tính và xử lý lệnh từ chương trình.</p>
+        </article>
+        <article class="card">
+          <div class="number">02</div>
+          <h3>Bộ nhớ (RAM và ổ lưu trữ)</h3>
+          <p>RAM lưu dữ liệu tạm thời khi máy đang hoạt động; ổ SSD hoặc HDD lưu hệ điều hành, phần mềm và tệp tin lâu dài.</p>
+        </article>
+        <article class="card">
+          <div class="number">03</div>
+          <h3>Thiết bị nhập và xuất</h3>
+          <p>Bàn phím, chuột giúp nhập dữ liệu; màn hình, loa và máy in giúp hiển thị hoặc xuất thông tin.</p>
+        </article>
+      </div>
+      <div class="tip"><strong>Lưu ý:</strong> Máy tính hoạt động nhờ sự kết hợp giữa phần cứng (các linh kiện có thể nhìn thấy) và phần mềm (hệ điều hành, ứng dụng và chương trình).</div>
+    </section>
+
+    <section id="vai-tro">
+      <div class="section-heading">
+        <h2>3. Vai trò của máy tính trong đời sống</h2>
+        <p>Một công cụ hữu ích trong nhiều lĩnh vực khác nhau.</p>
+      </div>
+      <ul class="parts-list">
+        <li><strong>Học tập:</strong> tìm kiếm tài liệu, học trực tuyến, làm bài tập và thuyết trình.</li>
+        <li><strong>Công việc:</strong> soạn thảo văn bản, lập bảng tính, thiết kế và quản lý dữ liệu.</li>
+        <li><strong>Giao tiếp:</strong> gửi email, gọi video và trao đổi thông tin với mọi người.</li>
+        <li><strong>Giải trí:</strong> xem phim, nghe nhạc, đọc sách và chơi trò chơi phù hợp.</li>
+        <li><strong>Nghiên cứu:</strong> phân tích dữ liệu, mô phỏng và hỗ trợ các công trình khoa học.</li>
+        <li><strong>Sáng tạo:</strong> chỉnh sửa ảnh, dựng video, lập trình và thiết kế sản phẩm.</li>
+      </ul>
+    </section>
+
+    <section id="su-dung">
+      <div class="section-heading">
+        <h2>4. Sử dụng máy tính hiệu quả và an toàn</h2>
+        <p>Biết sử dụng đúng cách giúp bảo vệ thiết bị và thông tin cá nhân.</p>
+      </div>
+      <div class="intro">
+        <ol>
+          <li>Đặt mật khẩu đủ mạnh và không chia sẻ mật khẩu cho người khác.</li>
+          <li>Không mở liên kết hoặc tệp đính kèm đáng ngờ từ người lạ.</li>
+          <li>Lưu tài liệu thường xuyên và sao lưu những dữ liệu quan trọng.</li>
+          <li>Cập nhật hệ điều hành, phần mềm và sử dụng công cụ bảo mật phù hợp.</li>
+          <li>Nghỉ giải lao hợp lý, ngồi đúng tư thế và điều chỉnh màn hình phù hợp.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="tham-khao">
+      <div class="section-heading">
+        <h2>5. Nguồn tham khảo</h2>
+        <p>Một số trang web bên ngoài để tìm hiểu thêm về máy tính và công nghệ.</p>
+      </div>
+      <div class="resources">
+        <ul>
+          <li><a href="https://www.britannica.com/technology/computer" target="_blank" rel="noopener noreferrer">Encyclopaedia Britannica – Computer</a>: kiến thức tổng quan về máy tính.</li>
+          <li><a href="https://www.intel.com/content/www/us/en/architecture-and-technology/what-is-a-cpu.html" target="_blank" rel="noopener noreferrer">Intel – What is a CPU?</a>: tìm hiểu về bộ xử lý trung tâm.</li>
+          <li><a href="https://www.microsoft.com/en-us/security" target="_blank" rel="noopener noreferrer">Microsoft Security</a>: thông tin về an toàn và bảo mật số.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Máy tính – Người bạn đồng hành trong thời đại số</strong></p>
+    <p>Dự án học tập • Thiết kế bằng HTML và CSS</p>
+  </footer>
+</body>
+</html>
